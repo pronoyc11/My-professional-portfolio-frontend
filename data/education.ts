@@ -17,7 +17,7 @@ export const educationData: TimelineItem[] = [
   {
     institution: "Programming Hero",
     degree: "AI driven Next Level Web development",
-    duration: "Ongoing",
+    duration: "Completed",
     description:
       "Built portfolio projects, UI systems, API integrations, and full stack applications to strengthen real-world development skills.",
   },
