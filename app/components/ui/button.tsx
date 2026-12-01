@@ -21,13 +21,13 @@ export function Button({
   disabled = false,
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex min-h-[54px] items-center justify-center gap-2 rounded-2xl px-6 py-3 text-sm font-semibold transition-all duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/40",
+    "inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-all duration-300 ease-out hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--highlight)]",
     variant === "primary" &&
-      "border border-white/10 bg-white/10 text-white shadow-[0_18px_50px_-28px_rgba(138,184,255,0.8)] hover:-translate-y-0.5 hover:bg-white/15",
+      "bg-gradient-to-r from-[var(--primary)] to-[var(--primary-strong)] text-[#24142a] shadow-[0_16px_34px_-20px_var(--primary)] hover:brightness-105",
     variant === "secondary" &&
-      "border border-white/10 bg-white/5 text-white backdrop-blur-xl hover:-translate-y-0.5 hover:bg-white/10",
+      "border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] hover:border-[var(--accent)] hover:bg-[var(--surface-strong)]",
     variant === "ghost" &&
-      "text-slate-200 hover:text-white",
+      "text-[var(--muted)] hover:text-[var(--foreground)]",
     className
   );
 

@@ -7,19 +7,19 @@ import SocialLinks from "./SocialLinks";
 export default function HeroContent() {
   return (
     <div className="max-w-2xl">
-      <p className="mb-6 text-sm font-semibold uppercase tracking-[0.32em] text-slate-400">
+      <p className="mb-6 text-sm font-bold uppercase tracking-[0.22em] text-[var(--accent)]">
         {heroData.greeting}
       </p>
 
-      <h1 className="text-balance mb-6 font-heading text-4xl font-semibold leading-tight tracking-[-0.03em] text-white sm:text-5xl lg:text-5xl">
+      <h1 className="text-balance mb-6 font-heading text-[clamp(2.8rem,7vw,5.5rem)] font-bold leading-[0.98] tracking-[-0.06em] text-[var(--foreground)]">
         {heroData.name}
       </h1>
 
-      <h2 className="mb-8 max-w-xl text-2xl font-semibold leading-tight text-slate-200 sm:text-3xl">
+      <h2 className="mb-8 max-w-xl text-xl font-semibold leading-tight text-[var(--muted)] sm:text-2xl">
         {heroData.designation}
       </h2>
 
-      <p className="max-w-xl text-base leading-8 text-slate-400 sm:text-lg">
+      <p className="max-w-xl text-base leading-7 text-[var(--muted)] sm:text-lg">
         {heroData.shortDescription}
       </p>
 

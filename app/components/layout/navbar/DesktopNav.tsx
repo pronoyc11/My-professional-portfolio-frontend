@@ -7,7 +7,7 @@ interface Props {
 
 export default function DesktopNav({ activeSection }: Props) {
   return (
-    <nav className="hidden items-center gap-8 lg:flex">
+    <nav className="hidden items-center gap-8 md:flex">
       <NavLinks
         items={navigationLinks}
         activeSection={activeSection}

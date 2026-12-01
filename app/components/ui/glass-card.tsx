@@ -3,13 +3,15 @@ import { cn } from "@/app/lib/utils";
 type GlassCardProps = {
   children: React.ReactNode;
   className?: string;
+  id?: string;
 };
 
-export function GlassCard({ children, className }: GlassCardProps) {
+export function GlassCard({ children, className, id }: GlassCardProps) {
   return (
     <div
+      id={id}
       className={cn(
-        "rounded-[24px] border border-white/10 bg-white/5 shadow-[0_35px_90px_-55px_rgba(0,0,0,0.7)] backdrop-blur-2xl",
+        "rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow-raised)]",
         className
       )}
     >

@@ -24,10 +24,10 @@ export default function NavLinks({
             href={item.href}
             onClick={onClick}
             className={cn(
-              "transition duration-300",
+              "relative py-2 text-sm transition duration-300 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-[var(--primary)] after:transition-transform after:duration-300 hover:text-[var(--foreground)] hover:after:scale-x-100",
               isActive
-                ? "font-semibold text-white"
-                : "text-slate-300 hover:text-slate-100"
+                ? "font-semibold text-[var(--foreground)] after:scale-x-100"
+                : "text-[var(--muted)]"
             )}
           >
             {item.label}

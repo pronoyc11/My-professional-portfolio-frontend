@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { navigationLinks } from "./navigation";
 import { cn } from "../../../lib/utils";
 import { siteData } from "@/data/site";
+import ThemeToggle from "./ThemeToggle";
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -28,7 +29,7 @@ export default function MobileNav({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-40 bg-[#050818]/65 md:hidden"
           />
 
           {/* Drawer */}
@@ -37,12 +38,12 @@ export default function MobileNav({
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.35, ease: "easeOut" }}
-            className="fixed top-0 right-0 z-50 flex h-screen w-80 flex-col border-l border-white/10 bg-[#06080f]/95 p-7 backdrop-blur-3xl lg:hidden"
+            className="fixed inset-0 z-50 flex h-screen w-full flex-col border border-[var(--border)] bg-[var(--background)] p-7 shadow-[-24px_0_70px_-45px_var(--shadow)] md:hidden"
           >
             <button
               onClick={onClose}
               aria-label="Close navigation menu"
-              className="mb-10 ml-auto rounded-2xl p-2 text-slate-300 transition hover:bg-white/10 hover:text-white"
+              className="mb-8 ml-auto rounded-full p-2 text-[var(--muted)] transition hover:bg-[var(--surface-strong)] hover:text-[var(--foreground)]"
             >
               <X size={28} />
             </button>
@@ -56,8 +57,8 @@ export default function MobileNav({
                   className={cn(
                     "text-lg transition duration-300",
                     activeSection === item.href
-                      ? "font-semibold text-white"
-                      : "text-slate-300 hover:text-slate-100"
+                      ? "font-semibold text-[var(--foreground)]"
+                      : "text-[var(--muted)] hover:text-[var(--foreground)]"
                   )}
                 >
                   {item.label}
@@ -66,10 +67,11 @@ export default function MobileNav({
 
               <a
                 href={siteData.resumePath}
-                className="mt-6 rounded-2xl border border-white/10 bg-white/10 px-5 py-3 text-center text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/15"
+                className="mt-6 rounded-full bg-gradient-to-r from-[var(--primary)] to-[var(--primary-strong)] px-5 py-3 text-center text-sm font-bold text-[#24142a] transition hover:scale-[1.03]"
               >
                 {siteData.resumeDownloadLabel}
               </a>
+              <ThemeToggle />
             </div>
           </motion.div>
         </>

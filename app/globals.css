@@ -1,23 +1,49 @@
 @import "tailwindcss";
 
 :root {
-  --background: #05070f;
-  --surface: rgba(255, 255, 255, 0.05);
-  --surface-strong: rgba(255, 255, 255, 0.08);
-  --card: rgba(255, 255, 255, 0.08);
-  --border: rgba(255, 255, 255, 0.12);
-  --primary: #8ab8ff;
-  --accent: #5dd5ff;
-  --foreground: #f8fafc;
-  --muted: #94a3b8;
-  --highlight: #7dd3fc;
+  --font-inter: "Inter", "Avenir Next", "Segoe UI", sans-serif;
+  --background: #0a0e27;
+  --background-raised: #101638;
+  --surface: #11183b;
+  --surface-strong: #17204a;
+  --card: #121a40;
+  --border: rgba(240, 240, 245, 0.14);
+  --primary: #ff765f;
+  --primary-strong: #ffb84d;
+  --accent: #58b8ad;
+  --foreground: #f0f0f5;
+  --muted: #a9b0c9;
+  --highlight: #ffb84d;
+  --shadow: rgba(2, 5, 20, 0.35);
+  --shadow-flat: 0 0 0 transparent;
+  --shadow-raised: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 22px 60px -42px var(--shadow);
+  --shadow-elevated: 0 18px 40px -28px var(--shadow);
+}
+
+html[data-theme="light"] {
+  --background: #f8f7f4;
+  --background-raised: #efeee9;
+  --surface: #fdfbf7;
+  --surface-strong: #ebeae4;
+  --card: #fdfbf7;
+  --border: #e8e8ec;
+  --primary: #c9473d;
+  --primary-strong: #a85e08;
+  --accent: #0c655f;
+  --foreground: #14172d;
+  --muted: #4d566e;
+  --highlight: #874a06;
+  --shadow: rgba(0, 0, 0, 0.06);
+  --shadow-flat: 0 0 0 transparent;
+  --shadow-raised: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-elevated: 0 8px 20px rgba(26, 26, 46, 0.12);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
-  --font-heading: var(--font-poppins);
+  --font-heading: var(--font-inter);
 }
 
 html {
@@ -27,16 +53,71 @@ html {
 
 body {
   min-height: 100vh;
-  background: radial-gradient(circle at top left, rgba(138, 184, 255, 0.08), transparent 24%),
-    radial-gradient(circle at 85% 10%, rgba(125, 211, 252, 0.06), transparent 18%),
-    var(--background);
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  transition: background-color 300ms ease-out, color 300ms ease-out;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+html[data-theme="light"] body::before {
+  opacity: 0.015;
+  mix-blend-mode: multiply;
+}
+
+main > section {
+  position: relative;
+  isolation: isolate;
+}
+
+main > section + section {
+  border-top: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+html[data-theme="light"] .text-white { color: var(--foreground) !important; }
+html[data-theme="light"] .text-slate-200,
+html[data-theme="light"] .text-slate-300,
+html[data-theme="light"] .text-slate-400 { color: var(--muted) !important; }
+
+html[data-theme="light"] .hero-glow {
+  opacity: 0.08;
+  background: radial-gradient(circle, rgba(201, 71, 61, 0.09), transparent 68%);
+}
+
+html[data-theme="light"] .hero-glow-secondary {
+  opacity: 0.07;
+  background: radial-gradient(circle, rgba(12, 101, 95, 0.08), transparent 68%);
+}
+
+html[data-theme="light"] .project-card:hover {
+  box-shadow: var(--shadow-elevated);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
 ::selection {
   background: rgba(138, 184, 255, 0.22);
-  color: #ffffff;
+  color: #f0f0f5;
+}
+
+html[data-theme="light"] ::selection {
+  background: rgba(212, 81, 69, 0.2);
+  color: #fff8f0;
 }
 
 :focus-visible {
@@ -46,4 +127,22 @@ body {
 
 .text-balance {
   text-wrap: balance;
+}
+
+.project-slider {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.project-slider::-webkit-scrollbar {
+  height: 6px;
+}
+
+.project-slider::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.project-slider::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--border);
 }

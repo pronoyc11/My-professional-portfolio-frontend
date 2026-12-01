@@ -14,17 +14,17 @@ export function SectionTitle({ eyebrow, title, description }: SectionTitleProps)
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-120px" }}
-      transition={{ duration: 0.55, ease: "easeOut" }}
-      className="mx-auto mb-20 max-w-3xl text-center"
+      transition={{ duration: 0.3, ease: "easeOut" }}
+      className="mx-auto mb-16 max-w-3xl text-center"
     >
-      <p className="mb-4 text-sm font-semibold uppercase tracking-[0.26em] text-slate-400">
+      <p className="mb-4 text-sm font-bold uppercase tracking-[0.22em] text-[var(--accent)]">
         {eyebrow}
       </p>
-      <h2 className="font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+      <h2 className="font-heading text-[clamp(2.5rem,4vw,4rem)] font-bold leading-[1.05] tracking-[-0.04em] text-[var(--foreground)]">
         {title}
       </h2>
       {description ? (
-        <p className="mt-6 text-base leading-8 text-slate-400 sm:text-lg lg:text-xl">
+        <p className="mt-6 text-base leading-7 text-[var(--muted)] sm:text-lg">
           {description}
         </p>
       ) : null}

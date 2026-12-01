@@ -18,11 +18,11 @@ export default function Experience() {
         />
         {experienceData.length === 0 ? (
           <GlassCard className="mx-auto max-w-2xl p-8 text-center">
-            <BriefcaseBusiness className="mx-auto text-slate-300" size={34} />
-            <p className="mt-5 text-lg font-medium text-white">
+            <BriefcaseBusiness className="mx-auto text-[var(--accent)]" size={34} />
+            <p className="mt-5 text-lg font-medium text-[var(--foreground)]">
               {experienceSection.emptyTitle}
             </p>
-            <p className="mt-3 leading-7 text-slate-400">
+            <p className="mt-3 leading-7 text-[var(--muted)]">
               {experienceSection.emptyDescription}
             </p>
           </GlassCard>
@@ -34,13 +34,13 @@ export default function Experience() {
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.08 }}
+                transition={{ delay: index * 0.05, duration: 0.3 }}
               >
                 <GlassCard className="p-6">
-                  <p className="text-sm font-medium text-slate-300">{item.duration}</p>
-                  <h3 className="mt-2 font-heading text-xl font-semibold text-white">{item.role}</h3>
-                  <p className="mt-1 text-slate-300">{item.company}</p>
-                  <p className="mt-4 leading-8 text-slate-400">{item.description}</p>
+                  <p className="text-sm font-medium text-[var(--accent)]">{item.duration}</p>
+                  <h3 className="mt-2 font-heading text-xl font-bold text-[var(--foreground)]">{item.role}</h3>
+                  <p className="mt-1 text-[var(--muted)]">{item.company}</p>
+                  <p className="mt-4 leading-7 text-[var(--muted)]">{item.description}</p>
                 </GlassCard>
               </motion.div>
             ))}

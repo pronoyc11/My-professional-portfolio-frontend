@@ -8,6 +8,7 @@ import { siteData } from "@/data/site";
 
 import DesktopNav from "./DesktopNav";
 import MobileNav from "./MobileNav";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -43,21 +44,22 @@ export default function Navbar() {
         animate={{ y: 0 }}
         className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${
           isScrolled
-            ? "border-b border-white/10 bg-[#080a12]/85 backdrop-blur-3xl shadow-[0_24px_80px_-50px_rgba(0,0,0,0.6)]"
+            ? "border-b border-[var(--border)] bg-[var(--background)] shadow-[0_18px_55px_-38px_var(--shadow)]"
             : "bg-transparent"
         }`}
       >
         <div className="mx-auto flex h-24 max-w-7xl items-center justify-between gap-6 px-6">
-          <Link href="/#home" className="font-heading text-2xl font-semibold tracking-tight text-white">
+          <Link href="/#home" className="font-heading text-2xl font-bold tracking-tight text-[var(--foreground)]">
             {siteData.logo}
           </Link>
 
           <DesktopNav activeSection={activeSection} />
 
-          <div className="hidden lg:block">
+          <div className="hidden items-center gap-3 md:flex">
+            <ThemeToggle />
             <a
               href={siteData.resumePath}
-              className="rounded-2xl border border-white/10 bg-white/10 px-5 py-3 text-sm font-semibold text-white shadow-[0_20px_50px_-40px_rgba(255,255,255,0.12)] transition duration-300 hover:-translate-y-0.5 hover:bg-white/15"
+              className="rounded-full bg-gradient-to-r from-[var(--primary)] to-[var(--primary-strong)] px-5 py-2.5 text-sm font-bold text-[#24142a] shadow-[0_12px_30px_-18px_var(--primary)] transition duration-300 hover:scale-[1.03]"
             >
               {siteData.resumeLabel}
             </a>
@@ -66,7 +68,7 @@ export default function Navbar() {
           <button
             onClick={() => setIsOpen(true)}
             aria-label="Open navigation menu"
-            className="rounded-2xl border border-white/10 bg-white/5 p-2 text-white transition duration-300 hover:bg-white/10 lg:hidden"
+            className="rounded-full border border-[var(--border)] bg-[var(--surface)] p-2 text-[var(--foreground)] transition duration-300 hover:scale-[1.03] hover:border-[var(--accent)] md:hidden"
           >
             <Menu size={28} />
           </button>

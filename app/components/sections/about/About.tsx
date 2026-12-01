@@ -14,16 +14,16 @@ export default function About() {
           initial={{ opacity: 0, x: -80 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.3 }}
           className="relative self-start"
         >
-          <div className="absolute inset-0 rounded-[28px] bg-white/5 blur-3xl" />
+          <div className="absolute inset-4 rounded-[28px] bg-[var(--primary)]/15 blur-3xl" />
           <Image
             src={siteData.profileImage}
             alt={siteData.name}
             width={420}
             height={520}
-            className="relative rounded-[28px] border border-white/10 object-cover shadow-[0_30px_90px_-50px_rgba(0,0,0,0.7)]"
+            className="relative rounded-2xl border border-[var(--border)] object-cover shadow-[0_24px_60px_-35px_var(--shadow)]"
           />
         </motion.div>
 
@@ -31,19 +31,19 @@ export default function About() {
           initial={{ opacity: 0, x: 80 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.3 }}
         >
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.22em] text-slate-400">
+          <p className="mb-4 text-sm font-bold uppercase tracking-[0.22em] text-[var(--accent)]">
             {aboutData.eyebrow}
           </p>
 
-          <h2 className="mb-8 font-heading text-3xl font-bold text-white sm:text-4xl">
+          <h2 className="mb-8 font-heading text-[clamp(2.5rem,4vw,4rem)] font-bold leading-[1.05] tracking-[-0.04em] text-[var(--foreground)]">
             {aboutData.title}
           </h2>
 
-          <p className="mb-6 leading-8 text-slate-400">{aboutData.paragraph1}</p>
-          <p className="mb-6 leading-8 text-slate-400">{aboutData.paragraph2}</p>
-          <p className="mb-10 leading-8 text-slate-400">{aboutData.paragraph3}</p>
+          <p className="mb-6 leading-7 text-[var(--muted)]">{aboutData.paragraph1}</p>
+          <p className="mb-6 leading-7 text-[var(--muted)]">{aboutData.paragraph2}</p>
+          <p className="mb-10 leading-7 text-[var(--muted)]">{aboutData.paragraph3}</p>
 
           <div className="mb-10 grid gap-6 sm:grid-cols-2">
             <GlassCard className="p-6">
@@ -65,10 +65,10 @@ export default function About() {
               <motion.div
                 key={item.label}
                 whileHover={{ y: -8 }}
-                className="rounded-[24px] border border-white/10 bg-white/5 p-6 backdrop-blur-2xl transition duration-300 hover:-translate-y-1"
+                className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 transition duration-300 hover:-translate-y-0.5"
               >
-                <h3 className="text-4xl font-semibold tracking-tight text-white">{item.value}</h3>
-                <p className="mt-3 text-sm text-slate-400">{item.label}</p>
+                <h3 className="text-4xl font-bold tracking-tight text-[var(--foreground)]">{item.value}</h3>
+                <p className="mt-3 text-sm text-[var(--muted)]">{item.label}</p>
               </motion.div>
             ))}
           </div>

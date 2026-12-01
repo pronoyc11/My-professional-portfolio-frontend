@@ -10,7 +10,7 @@ export default function HeroButtons() {
     <div className="mt-10 flex flex-col gap-4 sm:flex-row">
       <a
         href={siteData.resumePath}
-        className="inline-flex items-center gap-3 rounded-2xl border border-white/10 bg-white/10 px-7 py-4 text-sm font-semibold text-white shadow-[0_24px_80px_-52px_rgba(255,255,255,0.12)] transition duration-300 hover:-translate-y-0.5 hover:bg-white/15"
+        className="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[var(--primary)] to-[var(--primary-strong)] px-7 py-4 text-sm font-bold text-[#24142a] shadow-[0_16px_34px_-20px_var(--primary)] transition duration-300 hover:scale-[1.03]"
       >
         <FileDown size={18} />
         {heroData.resumeButtonText}
@@ -18,7 +18,7 @@ export default function HeroButtons() {
 
       <Link
         href="/#projects"
-        className="inline-flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-7 py-4 text-sm font-semibold text-white backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:bg-white/10"
+        className="inline-flex items-center gap-3 rounded-full border border-[var(--border)] bg-[var(--surface)] px-7 py-4 text-sm font-bold text-[var(--foreground)] transition duration-300 hover:scale-[1.03] hover:border-[var(--accent)]"
       >
         <FolderKanban size={18} />
         {heroData.projectButtonText}

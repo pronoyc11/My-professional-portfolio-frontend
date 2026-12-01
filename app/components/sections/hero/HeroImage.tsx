@@ -16,14 +16,13 @@ const tagPositions = [
 export default function HeroImage() {
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[520px]">
-      <div className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(125,211,252,0.2),rgba(138,184,255,0.08)_42%,transparent_72%)] blur-[32px]" />
-      <div className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[62%] w-[62%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.06] blur-[54px]" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-[var(--primary)]/20 via-transparent to-[var(--accent)]/20 blur-2xl" />
 
-      <div className="absolute left-1/2 top-1/2 z-10 w-[min(70vw,340px)] -translate-x-1/2 -translate-y-1/2">
+      <div className="absolute left-1/2 top-1/2 z-10 aspect-square w-[min(78vw,420px)] -translate-x-1/2 -translate-y-1/2">
         <motion.div
           animate={{ y: [0, -10, 0] }}
           transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut" }}
-          className="overflow-hidden rounded-full border border-white/10 bg-white/5 p-2 shadow-[0_34px_90px_-55px_rgba(0,0,0,0.7)]"
+          className="aspect-square h-full w-full overflow-hidden rounded-full border border-[var(--border)] bg-[var(--surface)] p-2 shadow-[0_30px_80px_-45px_var(--shadow)]"
         >
           <Image
             src={heroData.profileImage}
@@ -31,7 +30,7 @@ export default function HeroImage() {
             width={340}
             height={340}
             priority
-            className="aspect-auto rounded-full object-cover"
+            className="block aspect-square h-full w-full rounded-full object-cover object-[center_22%]"
           />
         </motion.div>
       </div>
@@ -53,7 +52,7 @@ export default function HeroImage() {
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-              className="whitespace-nowrap rounded-full border border-white/10 bg-[#06080f]/95 px-4 py-2 text-sm text-slate-100 shadow-[0_16px_40px_-24px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+              className="whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm text-[var(--foreground)] shadow-[0_16px_40px_-24px_var(--shadow)]"
             >
               {tech}
             </motion.div>
