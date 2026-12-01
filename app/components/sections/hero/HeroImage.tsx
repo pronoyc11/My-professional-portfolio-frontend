@@ -30,7 +30,7 @@ export default function HeroImage() {
             width={340}
             height={340}
             priority
-            className="block aspect-square h-full w-full rounded-full object-cover object-[center_22%]"
+            className="block aspect-square h-full w-full rounded-full object-cover object-[center_12%]"
           />
         </motion.div>
       </div>
