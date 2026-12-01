@@ -33,6 +33,7 @@ export type Project = {
   gallery: string[];
   technology: string[];
   github: string;
+  serverGithub?: string;
   live: string;
   futurePlans: string[];
   challenges: string[];
@@ -146,6 +147,7 @@ export type ProjectsSection = {
   backLinkText: string;
   liveButtonText: string;
   sourceButtonText: string;
+  serverButtonText: string;
   challengesTitle: string;
   futurePlansTitle: string;
 };

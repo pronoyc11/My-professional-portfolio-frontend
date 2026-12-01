@@ -46,43 +46,55 @@ Open `data/projects.ts`. Copy an existing project object, paste it into the arra
 
 Open `data/projects.ts` and remove that project object from the array.
 
-## 11. Edit a Project
+## 11. Add a Server-side Repository
+
+If a project has a separate backend repository, add an optional `serverGithub` field to that project in `data/projects.ts`:
+
+```ts
+serverGithub: "https://github.com/your-name/your-backend-repository",
+```
+
+The project detail page will show a `Server side` button only when this field has a value.
+
+## 12. Edit a Project
 
 Open `data/projects.ts` and update the project fields. The project card and `/projects/[slug]` page update automatically.
 
-## 12. Change Social Links
+## 13. Change Social Links
 
 Open `data/social.ts` and replace the URLs.
 
-## 13. Change Contact Information
+## 14. Change Contact Information
 
 Open `data/contact.ts` for contact details, or edit shared personal details in `data/site.ts`.
 
-## 14. Change Colors
+The contact form sends messages through the SMTP account configured in your local environment. Copy the SMTP variables from `.env.example` into `.env.local` and replace the placeholder values. For Gmail, use an App Password rather than your normal account password.
+
+## 15. Change Colors
 
 Open `app/globals.css`. The main color values are CSS variables inside `:root`.
 
-## 15. Change Fonts
+## 16. Change Fonts
 
 Open `app/layout.tsx`. The site currently uses Poppins for headings and Inter for body text through `next/font/google`.
 
-## 16. Add Another Section
+## 17. Add Another Section
 
 Create a folder inside `app/components/sections/`, build the component, export it from `index.ts`, then import and render it in `app/page.tsx`. Put the section text in a new `data/` file.
 
-## 17. Connect a Backend Later
+## 18. Connect a Backend Later
 
 Project UI reads from `services/project.service.ts`, not directly from `data/projects.ts`. Later, replace the service functions with API calls and keep the components unchanged.
 
-## 18. Files You Should Never Edit First
+## 19. Files You Should Never Edit First
 
 Avoid editing reusable components before checking the data files. Most text changes should happen in `data/`, not inside `app/components/`.
 
-## 19. Files Intended for Customization
+## 20. Files Intended for Customization
 
 Use these first: `data/site.ts`, `data/hero.ts`, `data/about.ts`, `data/skills.ts`, `data/education.ts`, `data/experience.ts`, `data/projects.ts`, `data/contact.ts`, and `data/social.ts`.
 
-## 20. Folder Structure
+## 21. Folder Structure
 
 `app/` contains pages, layouts, metadata routes, global styles, and UI sections.
 

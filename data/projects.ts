@@ -10,6 +10,7 @@ export const projectsSection: ProjectsSection = {
   backLinkText: "Back to projects",
   liveButtonText: "Live Preview",
   sourceButtonText: "Source Code",
+  serverButtonText: "Server",
   challengesTitle: "Challenges",
   futurePlansTitle: "Future Plans",
 };
@@ -25,57 +26,91 @@ export const projectsData: Project[] = [
     image: "/images/projects/plm-messenger.png",
     gallery: ["/images/projects/plm-messenger.png"],
     technology: ["Node.js", "Express", "Socket.IO", "MongoDB", "HTML", "CSS", "JavaScript"],
-    github: "https://github.com/pronoyc11/web_chat_app",
-    live: "https://web-chat-app-vlv2.onrender.com/",
+    github: "https://github.com/pronoyc11/web_chat_app-whatsapp-style-.git",
+    live: "https://plm-coding-kgn0.onrender.com/",
     futurePlans: ["Add enhanced user profiles", "group chats", "message notifications", "media sharing", "better security", "authentication features."],
     challenges: ["Real-time messaging reliability", "handling concurrent users", "managing database consistency", "ensuring smooth performance and scalability"],
     featured: true,
   },
   {
     id: 2,
-    slug: "photo-gallery-app",
-    title: "Photo gallery app",
-    shortDescription: "A React-based nature photography gallery with category browsing, authentication, and a contact form.",
+    slug: "gear-up",
+    title: "GearUp",
+    shortDescription:
+      "A role-aware sports and outdoor equipment rental marketplace with browsing, ordering, payments, and management workflows.",
     description:
-      "This project is a polished photo gallery experience built with React and Redux. It allows users to explore nature-themed collections by category, navigate between routes, sign in for protected interactions, and contact the site owner through a functional form.",
-    image: "/images/projects/photo-gallery-app.png",
-    gallery: ["/images/projects/photo-gallery-app.png"],
-    technology: ["React", "Redux", "React Router", "Bootstrap", "EmailJS"],
-    github: "https://github.com/pronoyc11/Photo-gallery-app.git",
-    live: "https://photo-gallery-app-51ad5.web.app/",
+      "GearUp is a full-stack sports and outdoor equipment rental marketplace. Customers can browse gear, manage a cart, place multi-item rental orders, pay through Stripe, and review returned items. Providers manage inventory and rental fulfillment, while administrators manage users, categories, gear, rentals, and payments.",
+    image: "/images/projects/gear-up.png",
+    gallery: ["/images/projects/gear-up.png"],
+    technology: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "TanStack Query",
+      "Zustand",
+      "Axios",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Stripe"
+    ],
+    github: "https://github.com/pronoyc11/gearup_fast.git",
+    serverGithub: "https://github.com/pronoyc11/gearup-backend.git",
+    live: "https://gearup-fast.vercel.app/",
     futurePlans: [
-      "Add user-uploaded images",
-      "Improve search and filtering",
-      "Expand category pages and curated collections"
+      "Expand rental and provider workflows",
+      "Improve marketplace discovery and filtering",
+      "Add more analytics for administrators and providers"
     ],
     challenges: [
-      "Managing shared state across image browsing and authentication",
-      "Creating a smooth multi-route experience for gallery navigation",
-      "Integrating a working contact form without breaking the UI"
+      "Managing multi-item rental orders across multiple providers",
+      "Keeping authentication, inventory, rental status, and payment state synchronized",
+      "Supporting separate customer, provider, and administrator workflows"
     ],
     featured: true
   },
   {
     id: 3,
-    slug: "hotel-booking-app",
-    title: "Hotel Booking App",
+    slug: "developer-assessment-platform",
+    title: "Developer Assessment Platform",
     shortDescription:
-      "A responsive hotel booking app for browsing rooms, reserving stays, and managing bookings.",
+      "A role-based platform for creating, delivering, and evaluating technical developer assessments.",
     description:
-      "This project is a React-based hotel booking experience with room listings, detailed room views, user authentication, and a profile page for tracking reservations. It combines a polished UI with Redux-based state management and Firebase-backed booking data.",
-    image: "/images/projects/hotel-booking-app.png",
-    gallery: ["/images/projects/hotel-booking-app.png"],
-    technology: ["React", "Redux", "React Router", "Firebase", "Axios", "CSS Modules"],
-    github: "https://github.com/pronoyc11/hotel-booking-app",
-    live: "https://bookenj.netlify.app/home",
+      "Developer Assessment Platform (DAP) is a full-stack role-based system where recruiters create problem banks and assessments, invite candidates, review submissions, and evaluate written answers. Candidates complete timed assessments and view results, while administrators manage users, recruiter applications, dashboards, and audit records.",
+    image: "/images/projects/dap.png",
+    gallery: ["/images/projects/dap.png"],
+    technology: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "TanStack Query",
+      "Zustand",
+      "TanStack Form",
+      "Zod",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Redis",
+      "Stripe",
+      "Cloudinary",
+      "Nodemailer"
+    ],
+    github: "https://github.com/pronoyc11/dap-frontend-updated-.git",
+    serverGithub: "https://github.com/pronoyc11/Developer_Assesment_platform.git",
+    live: "https://dap-frontend-updated.vercel.app/",
     futurePlans: [
-      "Add payment integration",
-      "Add real-time room availability updates",
-      "Improve the mobile booking experience"
+      "Expand assessment authoring and evaluation capabilities",
+      "Improve candidate and recruiter reporting",
+      "Add more integrations for assessment delivery and communication"
     ],
     challenges: [
-      "Managing booking state across authentication and profile views",
-      "Keeping room availability consistent during reservation flow"
+      "Supporting distinct candidate, recruiter, and administrator workflows",
+      "Coordinating assessment invitations, timed attempts, submissions, and evaluations",
+      "Combining authentication, payments, file uploads, email, and role-based authorization"
     ],
     featured: false
   }

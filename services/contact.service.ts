@@ -7,9 +7,17 @@ export const contactService = {
   },
 
   async sendMessage(data: ContactFormData): Promise<{ success: boolean }> {
-    await new Promise((resolve) => setTimeout(resolve, 600));
-    return {
-      success: true,
-    };
+    const response = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    const result = await response.json().catch(() => null);
+
+    if (!response.ok) {
+      throw new Error(result?.error || "Unable to send message");
+    }
+
+    return result;
   },
 };

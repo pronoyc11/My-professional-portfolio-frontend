@@ -98,6 +98,11 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               <Button href={project.github} target="_blank" variant="secondary">
                 {projectsSection.sourceButtonText} <FaGithub size={16} />
               </Button>
+              {project.serverGithub && (
+                <Button href={project.serverGithub} target="_blank" variant="secondary">
+                  {projectsSection.serverButtonText} <FaGithub size={16} />
+                </Button>
+              )}
             </div>
           </div>
         </div>

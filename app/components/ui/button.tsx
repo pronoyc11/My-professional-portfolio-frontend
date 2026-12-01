@@ -8,6 +8,7 @@ type ButtonProps = {
   variant?: "primary" | "secondary" | "ghost";
   target?: string;
   type?: "button" | "submit";
+  disabled?: boolean;
 };
 
 export function Button({
@@ -17,6 +18,7 @@ export function Button({
   variant = "primary",
   target,
   type = "button",
+  disabled = false,
 }: ButtonProps) {
   const classes = cn(
     "inline-flex min-h-[54px] items-center justify-center gap-2 rounded-2xl px-6 py-3 text-sm font-semibold transition-all duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/40",
@@ -38,7 +40,7 @@ export function Button({
   }
 
   return (
-    <button type={type} className={classes}>
+    <button type={type} disabled={disabled} className={cn(classes, disabled && "cursor-not-allowed opacity-60")}>
       {children}
     </button>
   );

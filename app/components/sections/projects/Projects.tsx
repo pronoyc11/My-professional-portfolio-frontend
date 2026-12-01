@@ -60,6 +60,11 @@ export default function Projects() {
                     <Button href={project.github} target="_blank" variant="secondary" className="min-h-11 px-4 text-xs sm:text-sm">
                       <FaGithub size={16} /> {projectsSection.codeButtonText}
                     </Button>
+                    {project.serverGithub && (
+                      <Button href={project.serverGithub} target="_blank" variant="secondary" className="min-h-11 px-4 text-xs sm:text-sm">
+                        <FaGithub size={16} /> {projectsSection.serverButtonText}
+                      </Button>
+                    )}
                   </div>
                 </div>
               </GlassCard>
